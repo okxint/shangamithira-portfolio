@@ -1,166 +1,197 @@
-import { Mail, Phone, MapPin, ExternalLink, ChevronRight, Briefcase, GraduationCap, Award, Heart } from 'lucide-react';
-
-const stats = [
-  { value: '₹2 Cr+', label: 'Qualified Pipeline' },
-  { value: 'INR 1.33 Cr', label: 'Largest Deal Closed' },
-  { value: '20+', label: 'Leads Generated' },
-  { value: '3+', label: 'Channel Partnerships' },
-];
-
-const experience = [
-  {
-    company: 'Algoworks', role: 'Pre-Sales Consultant', period: 'December 2025 — Present', location: 'India', type: 'Full-time',
-    bullets: [
-      'Driving pre-sales across enterprise accounts — qualifying leads, running discovery calls, and crafting tailored solution proposals',
-      'Building and delivering technical demos and PoCs to prospective clients, showcasing platform capabilities aligned to business outcomes',
-      'Collaborating with sales, product, and engineering teams to develop winning proposals and respond to RFPs/RFIs',
-      'Identifying upsell and cross-sell opportunities within existing accounts and new prospects to grow pipeline',
-      'Providing market intelligence, competitive analysis, and client feedback to product and marketing teams for GTM execution',
-    ],
-  },
-  {
-    company: 'Polestar Analytics', role: 'Consultant — Sales & Marketing', period: 'August 2024 — October 2025', location: 'Delhi NCR', type: 'Full-time',
-    highlight: 'Enterprise Sales Excellence',
-    bullets: [
-      'Managed full-cycle sales for analytics and planning initiatives in BFSI, CPG, and Retail — created qualified pipeline worth ₹2 Cr+',
-      'Secured an INR 1.33 Cr Anaplan support team project for a luxury athleisure retail brand, demonstrating trusted client relationships',
-      'Closed an INR 2.3 Cr carry plan management project for a leading private equity firm, showcasing high-value deal expertise',
-      'Delivered 10+ tailored demos & PoCs showcasing expertise in Power BI dashboards, data platforms, & Generative AI use cases',
-      'Created marketing collateral & delivered custom demos, PoCs, and detailed client-specific case studies',
-    ],
-  },
-  {
-    company: 'OfBusiness (OFB Tech)', role: 'MBA Summer Intern — Marketing Research & Strategy', period: 'April 2023 — June 2023', location: 'Chennai', type: 'Internship',
-    bullets: [
-      'Built B2B GTM strategy with P&L ownership over marketing efforts, building 3+ channel & vendor partnerships',
-      'Pioneered dual-channel marketing strategies, synergizing digital and physical efforts for 30% greater impact & reach',
-      'Negotiated with 10+ advertising agencies, secured a deal with 20% price reduction through comparative analysis',
-    ],
-  },
-  {
-    company: 'Masai School / Nolan Edutech', role: 'Intern — B2B Ed-Tech Partnerships', period: 'May 2022 — July 2022', location: 'Bengaluru', type: 'Internship',
-    bullets: [
-      'Generated 20+ leads & assisted client acquisition for 800+ student database using Excel, Lusha & RocketReach',
-      'Identified 3k+ prospects charting hiring demand for partnerships with startups & unicorns',
-    ],
-  },
-  {
-    company: 'Cipherschools', role: 'Intern — Founder\'s Office — HR Ops', period: 'February 2022 — April 2022', location: 'Remote', type: 'Internship',
-    bullets: [
-      'Spearheaded digital promotions of 10+ tech courses to 4k+ students using SendInBlue and SendGrid',
-      'Performed Talent Acquisition for 5 roles across 2 domains; partnered with 3+ content creators',
-    ],
-  },
-];
-
-const education = [
-  { degree: 'MBA — General Management', focus: 'Strategy, Marketing, OB, Research', school: 'Indian Institute of Management, Indore', period: 'Jul 2022 — Apr 2024',
-    highlights: ['Senior Member, International Student Exchange Committee — managed ~INR 1 Crore+ transactions', 'Senior Member Marketing for i5 Entrepreneurial Summit — 1200+ attendees, 60+ startups', '1st of 10 teams — raised stock price 195% over 6 periods in Markstrat Simulation'] },
-  { degree: 'Bachelors of International Management', focus: 'Law, Marketing, Trade, Logistics', school: 'Ecole de Management Normandie, Le Havre, France', period: 'Sep 2021 — Jan 2022',
-    highlights: ['Top 5% of 130+ student batch — A grade in International Business Law'] },
-  { degree: 'BA (Foundations in Management)', focus: 'Economics, Statistics, Politics & Society', school: 'Indian Institute of Management, Indore', period: 'Aug 2019 — Apr 2022',
-    highlights: ['A+ in Sociology II', 'National Finalist in IIMINENCE 2.0 HR Conclave'] },
-];
-
-const skillGroups = [
-  { title: 'Strategy & Planning', icon: '🎯', items: ['Strategic Planning & Forecasting', 'GTM Strategy', 'Business Model & Industry Analysis', 'Primary Research Design'] },
-  { title: 'Execution & Leadership', icon: '⚡', items: ['Cross-functional Leadership', 'Project Management', 'Design Thinking', 'Marketing Communication'] },
-  { title: 'Analytics & Tools', icon: '📊', items: ['Data Analysis — KPIs & Metrics', 'Power BI', 'Tableau (Intermediate)', 'SQL (Intermediate)', 'R Studio', 'Spreadsheets', 'Office Suite & Google Workspace'] },
-];
-
-const certs = ['Lean Practitioner', 'Content & Digital Marketing', 'Affiliate & Partnerships', 'Business Analysis using Spreadsheets'];
+import { Mail, Phone, MapPin, ExternalLink, ArrowDown, ChevronRight, Download } from 'lucide-react';
 
 export default function Page() {
   return (
-    <div>
+    <div style={{ background: 'var(--surface)' }}>
+
       {/* NAV */}
-      <nav className="fixed top-0 left-0 right-0 z-50" style={{ background: 'rgba(255,255,255,0.92)', backdropFilter: 'blur(12px)', borderBottom: '1px solid var(--border)' }}>
-        <div className="max-w-[1100px] mx-auto flex items-center justify-between px-6 h-14">
-          <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--navy)' }}>S<span style={{ fontWeight: 400 }}>hangamithira</span></span>
-          <div className="flex items-center gap-6">
-            {['Experience', 'Education', 'Skills', 'Contact'].map(s => (
-              <a key={s} href={`#${s.toLowerCase()}`} className="hidden sm:block text-[13px] font-medium hover:text-[var(--blue)] transition-colors" style={{ color: 'var(--text-light)' }}>{s}</a>
+      <nav className="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div className="max-w-[1140px] mx-auto flex items-center justify-between px-6 lg:px-10 h-16">
+          <span style={{ fontFamily: 'Manrope', fontSize: 14, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text)' }}>
+            Shangamithira
+          </span>
+          <div className="flex items-center gap-8">
+            {['Experience', 'Education', 'Expertise', 'Contact'].map(s => (
+              <a key={s} href={`#${s.toLowerCase()}`} className="hidden md:block transition-colors hover:text-[var(--primary)]" style={{ fontFamily: 'Work Sans', fontSize: 13, fontWeight: 500, color: 'var(--text-muted)' }}>{s}</a>
             ))}
-            <a href="mailto:shangaashok01@gmail.com" className="text-[13px] font-semibold px-4 py-2 rounded-lg hover:brightness-110 transition-all" style={{ background: 'var(--blue)', color: '#fff' }}>Contact Me</a>
+            <a href="mailto:shangaashok01@gmail.com" className="btn-gradient text-white px-5 py-2 rounded-md text-[13px] font-semibold hover:brightness-110 transition-all" style={{ fontFamily: 'Work Sans' }}>
+              Let&apos;s Talk
+            </a>
           </div>
         </div>
       </nav>
 
       {/* HERO */}
-      <section className="fade-up" style={{ background: 'var(--navy)', color: '#fff', paddingTop: 120, paddingBottom: 72 }}>
-        <div className="max-w-[1100px] mx-auto px-6">
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-            <div>
-              <p className="text-[13px] font-medium mb-3" style={{ color: 'var(--blue-light)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Pre-Sales · Strategy · Enterprise Sales</p>
-              <h1 style={{ fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: 800, lineHeight: 1.1, letterSpacing: '-0.03em', marginBottom: 16 }}>Shangamithira<br />Rani Ashok</h1>
-              <p style={{ fontSize: 17, color: '#94A3B8', lineHeight: 1.6, maxWidth: 520 }}>
-                Pre-Sales Consultant at <strong style={{ color: '#fff' }}>Algoworks</strong>. Previously Consultant at <strong style={{ color: '#fff' }}>Polestar Analytics</strong>. MBA from <strong style={{ color: '#fff' }}>IIM Indore</strong>. I close high-value deals, build GTM strategies, and turn data into revenue.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <a href="mailto:shangaashok01@gmail.com" className="flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold hover:brightness-110 transition-all" style={{ background: 'var(--blue)', color: '#fff' }}><Mail size={16} /> Get in Touch</a>
-              <a href="#experience" className="flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-medium" style={{ border: '1px solid #334155', color: '#CBD5E1' }}>View Experience <ChevronRight size={16} /></a>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
-            {stats.map(s => (
-              <div key={s.label} className="rounded-xl p-4" style={{ background: 'var(--navy-light)', border: '1px solid #334155' }}>
-                <p style={{ fontSize: 24, fontWeight: 800, letterSpacing: '-0.02em' }}>{s.value}</p>
-                <p style={{ fontSize: 12, color: '#64748B', marginTop: 2 }}>{s.label}</p>
+      <section className="fade-up px-6 lg:px-10" style={{ paddingTop: 140, paddingBottom: 80 }}>
+        <div className="max-w-[1140px] mx-auto">
+          <div className="flex flex-col lg:flex-row lg:items-end gap-12 lg:gap-20">
+            <div className="flex-1">
+              <div className="flex items-center gap-2 mb-6">
+                <span className="w-2 h-2 rounded-full" style={{ background: '#22c55e' }} />
+                <span style={{ fontFamily: 'Work Sans', fontSize: 12, fontWeight: 600, color: 'var(--teal)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>Available for New Roles</span>
               </div>
-            ))}
+
+              <h1 style={{ fontFamily: 'Manrope', fontSize: 'clamp(36px, 5vw, 60px)', fontWeight: 800, lineHeight: 1.05, letterSpacing: '-0.03em', color: 'var(--text)', marginBottom: 20 }}>
+                The Architect of<br />
+                <span style={{ color: 'var(--accent)' }}>Strategic Growth.</span>
+              </h1>
+
+              <p style={{ fontSize: 17, color: 'var(--text-light)', lineHeight: 1.7, maxWidth: 520, marginBottom: 32 }}>
+                Pre-Sales Consultant turning complex enterprise solutions into closed deals. I build GTM strategies, run discovery, craft proposals, and deliver demos that convert — backed by an IIM Indore MBA.
+              </p>
+
+              <div className="flex flex-wrap gap-3 mb-10">
+                <a href="#experience" className="btn-gradient text-white px-6 py-3 rounded-md text-[14px] font-semibold hover:brightness-110 transition-all flex items-center gap-2" style={{ fontFamily: 'Work Sans' }}>
+                  View Experience <ChevronRight size={16} />
+                </a>
+                <a href="#contact" className="px-6 py-3 rounded-md text-[14px] font-medium transition-all hover:bg-[var(--surface-low)]" style={{ fontFamily: 'Work Sans', color: 'var(--text-muted)' }}>
+                  Get in Touch
+                </a>
+              </div>
+
+              {/* Metric chips */}
+              <div className="flex flex-wrap gap-2">
+                {['₹2Cr+ Pipeline', 'INR 1.33Cr Deal Closed', '20+ Leads Gen', '3+ Channel Partners'].map(m => (
+                  <span key={m} className="metric-chip text-[12px] font-semibold px-3 py-1.5 rounded-md" style={{ fontFamily: 'Work Sans' }}>{m}</span>
+                ))}
+              </div>
+            </div>
+
+            {/* Right — Career path */}
+            <div className="lg:w-[320px] flex-shrink-0">
+              <div className="rounded-lg p-6 warm-shadow" style={{ background: 'var(--card)' }}>
+                <p style={{ fontFamily: 'Manrope', fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 16 }}>Career Path</p>
+                {[
+                  { co: 'Algoworks', role: 'Pre-Sales Consultant', period: 'Dec 2025 — Present', current: true },
+                  { co: 'Polestar Analytics', role: 'Consultant — Sales', period: 'Aug 2024 — Oct 2025', current: false },
+                  { co: 'OfBusiness', role: 'MBA Intern — Strategy', period: 'Apr — Jun 2023', current: false },
+                ].map((c, i) => (
+                  <div key={c.co} className="flex gap-3 mb-5 last:mb-0">
+                    <div className="flex flex-col items-center">
+                      <div className="w-3 h-3 rounded-full flex-shrink-0" style={{ background: c.current ? 'var(--accent)' : 'var(--outline)', marginTop: 4 }} />
+                      {i < 2 && <div className="w-px flex-1 mt-1" style={{ background: 'var(--outline)' }} />}
+                    </div>
+                    <div>
+                      <p style={{ fontFamily: 'Manrope', fontSize: 14, fontWeight: 700, color: 'var(--text)' }}>{c.co}</p>
+                      <p style={{ fontSize: 13, fontWeight: 500, color: c.current ? 'var(--primary)' : 'var(--text-light)' }}>{c.role}</p>
+                      <p style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2 }}>{c.period}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-4 rounded-lg p-5" style={{ background: 'var(--surface-low)' }}>
+                <p style={{ fontFamily: 'Manrope', fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 10 }}>Education</p>
+                <p style={{ fontFamily: 'Manrope', fontSize: 14, fontWeight: 700 }}>IIM Indore</p>
+                <p style={{ fontSize: 12, color: 'var(--text-light)' }}>MBA — General Management</p>
+                <p style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 8 }}>Also: Ecole de Management Normandie, France</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* EXPERIENCE */}
-      <section id="experience" className="px-6" style={{ paddingTop: 80, paddingBottom: 80 }}>
-        <div className="max-w-[1100px] mx-auto">
-          <SectionHeader icon={<Briefcase size={20} style={{ color: 'var(--blue)' }} />} label="Professional Experience" title="Where I've made impact" />
-          {experience.map(exp => (
-            <div key={exp.company} style={{ paddingTop: 28, paddingBottom: 28, borderBottom: '1px solid var(--border)' }}>
-              <div className="flex flex-col lg:flex-row gap-4 lg:gap-12">
-                <div className="lg:w-[260px] flex-shrink-0">
-                  <div className="flex items-center gap-2 mb-1">
-                    <h3 style={{ fontSize: 18, fontWeight: 700 }}>{exp.company}</h3>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full" style={{ background: exp.type === 'Full-time' ? 'var(--blue-dim)' : '#F1F5F9', color: exp.type === 'Full-time' ? 'var(--blue)' : 'var(--text-light)' }}>{exp.type}</span>
+      <section id="experience" className="px-6 lg:px-10" style={{ paddingTop: 80, paddingBottom: 80, background: 'var(--surface-low)' }}>
+        <div className="max-w-[1140px] mx-auto">
+          <Label>Professional Experience</Label>
+          <SectionTitle>Where I&apos;ve driven results</SectionTitle>
+
+          <div className="flex flex-col gap-6">
+            {[
+              {
+                co: 'Algoworks', role: 'Pre-Sales Consultant', period: 'December 2025 — Present', location: 'India', current: true,
+                bullets: [
+                  'Driving pre-sales across enterprise accounts — qualifying leads, discovery calls, and crafting tailored solution proposals',
+                  'Building and delivering technical demos and PoCs aligned to client business outcomes',
+                  'Collaborating with sales, product, and engineering teams on winning proposals and RFP/RFI responses',
+                  'Identifying upsell and cross-sell opportunities to grow pipeline within existing and new accounts',
+                  'Providing market intelligence, competitive analysis, and client feedback for GTM execution',
+                ],
+              },
+              {
+                co: 'Polestar Analytics', role: 'Consultant — Sales & Marketing', period: 'August 2024 — October 2025', location: 'Delhi NCR',
+                badge: 'Enterprise Sales Excellence',
+                bullets: [
+                  'Managed full-cycle sales for analytics initiatives in BFSI, CPG, and Retail — created qualified pipeline worth ₹2 Cr+',
+                  'Secured an INR 1.33 Cr Anaplan support project for a luxury athleisure retail brand',
+                  'Closed an INR 2.3 Cr carry plan management project for a leading private equity firm',
+                  'Delivered 10+ tailored demos & PoCs — Power BI dashboards, data platforms, Generative AI use cases',
+                  'Created marketing collateral, custom demos, and client-specific case studies',
+                ],
+              },
+              {
+                co: 'OfBusiness (OFB Tech)', role: 'MBA Summer Intern — Marketing Research & Strategy', period: 'April — June 2023', location: 'Chennai',
+                bullets: [
+                  'Built B2B GTM strategy with P&L ownership, building 3+ channel & vendor partnerships',
+                  'Pioneered dual-channel strategies synergizing digital and physical for 30% greater impact & reach',
+                  'Negotiated with 10+ agencies, secured deal with 20% price reduction through comparative analysis',
+                ],
+              },
+              {
+                co: 'Masai School / Nolan Edutech', role: 'Intern — B2B Partnerships', period: 'May — July 2022', location: 'Bengaluru',
+                bullets: [
+                  'Generated 20+ leads & assisted client acquisition for 800+ student database',
+                  'Identified 3k+ prospects charting hiring demand for partnerships with startups & unicorns',
+                ],
+              },
+              {
+                co: 'Cipherschools', role: 'Intern — Founder\'s Office — HR Ops', period: 'Feb — Apr 2022', location: 'Remote',
+                bullets: [
+                  'Spearheaded digital promotions of 10+ tech courses to 4k+ students',
+                  'Talent Acquisition for 5 roles across 2 domains; partnered with 3+ content creators',
+                ],
+              },
+            ].map(exp => (
+              <div key={exp.co} className="rounded-lg p-6 lg:p-8 warm-shadow" style={{ background: 'var(--card)' }}>
+                <div className="flex flex-col lg:flex-row gap-4 lg:gap-12">
+                  <div className="lg:w-[240px] flex-shrink-0">
+                    <div className="flex items-center gap-2 mb-1">
+                      <h3 style={{ fontFamily: 'Manrope', fontSize: 18, fontWeight: 700 }}>{exp.co}</h3>
+                      {exp.current && <span className="w-2 h-2 rounded-full" style={{ background: '#22c55e' }} />}
+                    </div>
+                    <p style={{ fontSize: 14, fontWeight: 600, color: 'var(--primary)' }}>{exp.role}</p>
+                    <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 4 }}>{exp.period}</p>
+                    <p style={{ fontSize: 12, color: 'var(--text-muted)' }}>{exp.location}</p>
+                    {exp.badge && <span className="inline-block mt-3 text-[11px] font-semibold px-2.5 py-1 rounded" style={{ background: '#FEF3C7', color: '#92400E' }}>{exp.badge}</span>}
                   </div>
-                  <p style={{ fontSize: 14, fontWeight: 600, color: 'var(--blue)' }}>{exp.role}</p>
-                  <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 4 }}>{exp.period} · {exp.location}</p>
-                  {exp.highlight && <p className="mt-2 text-[11px] font-semibold px-2.5 py-1 rounded-md inline-block" style={{ background: '#FEF3C7', color: '#92400E' }}>{exp.highlight}</p>}
+                  <ul className="flex-1 flex flex-col gap-2.5">
+                    {exp.bullets.map(b => (
+                      <li key={b} className="flex items-start gap-3" style={{ fontSize: 14, color: 'var(--text-light)', lineHeight: 1.65 }}>
+                        <span className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--accent)' }} />{b}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="flex-1 flex flex-col gap-2.5">
-                  {exp.bullets.map(b => (
-                    <li key={b} className="flex items-start gap-2.5" style={{ fontSize: 14, color: 'var(--text-light)', lineHeight: 1.65 }}>
-                      <span className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--blue)' }} />{b}
-                    </li>
-                  ))}
-                </ul>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
       {/* EDUCATION */}
-      <section id="education" className="px-6" style={{ paddingTop: 80, paddingBottom: 80, background: 'var(--bg-alt)' }}>
-        <div className="max-w-[1100px] mx-auto">
-          <SectionHeader icon={<GraduationCap size={20} style={{ color: 'var(--blue)' }} />} label="Education" title="Academic background" />
-          <div className="flex flex-col gap-6">
-            {education.map(edu => (
-              <div key={edu.degree} className="rounded-xl p-6" style={{ background: '#fff', border: '1px solid var(--border)' }}>
-                <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-2 mb-3">
-                  <div>
-                    <h3 style={{ fontSize: 17, fontWeight: 700 }}>{edu.degree}</h3>
-                    <p style={{ fontSize: 13, color: 'var(--blue)', fontWeight: 600 }}>{edu.school}</p>
-                    <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>{edu.focus}</p>
-                  </div>
-                  <span className="text-[12px] font-medium flex-shrink-0" style={{ color: 'var(--text-muted)' }}>{edu.period}</span>
-                </div>
+      <section id="education" className="px-6 lg:px-10" style={{ paddingTop: 80, paddingBottom: 80 }}>
+        <div className="max-w-[1140px] mx-auto">
+          <Label>Education</Label>
+          <SectionTitle>Academic background</SectionTitle>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            {[
+              { degree: 'MBA — General Management', school: 'IIM Indore', period: 'Jul 2022 — Apr 2024', focus: 'Strategy, Marketing, OB, Research',
+                highlights: ['International Student Exchange Committee — ~INR 1 Crore+', 'i5 Summit — 1200+ attendees, 60+ startups', '1st/10 teams in Markstrat — 195% stock growth'] },
+              { degree: 'BIM — International Management', school: 'Ecole de Management Normandie, France', period: 'Sep 2021 — Jan 2022', focus: 'Law, Marketing, Trade, Logistics',
+                highlights: ['Top 5% of 130+ batch', 'A grade in International Business Law'] },
+              { degree: 'BA — Foundations in Management', school: 'IIM Indore', period: 'Aug 2019 — Apr 2022', focus: 'Economics, Statistics, Politics',
+                highlights: ['A+ in Sociology II', 'National Finalist — IIMINENCE 2.0 HR Conclave'] },
+            ].map(edu => (
+              <div key={edu.degree} className="rounded-lg p-6 warm-shadow" style={{ background: 'var(--card)' }}>
+                <p style={{ fontFamily: 'Manrope', fontSize: 16, fontWeight: 700, marginBottom: 4 }}>{edu.degree}</p>
+                <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--primary)' }}>{edu.school}</p>
+                <p style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4, marginBottom: 12 }}>{edu.period} · {edu.focus}</p>
                 <ul className="flex flex-col gap-1.5">
                   {edu.highlights.map(h => (
-                    <li key={h} className="flex items-start gap-2" style={{ fontSize: 13, color: 'var(--text-light)', lineHeight: 1.6 }}>
-                      <span className="mt-2 w-1 h-1 rounded-full flex-shrink-0" style={{ background: 'var(--blue)' }} />{h}
+                    <li key={h} className="flex items-start gap-2" style={{ fontSize: 12, color: 'var(--text-light)', lineHeight: 1.5 }}>
+                      <span className="mt-1.5 w-1 h-1 rounded-full flex-shrink-0" style={{ background: 'var(--accent)' }} />{h}
                     </li>
                   ))}
                 </ul>
@@ -170,39 +201,55 @@ export default function Page() {
         </div>
       </section>
 
-      {/* SKILLS */}
-      <section id="skills" className="px-6" style={{ paddingTop: 80, paddingBottom: 80 }}>
-        <div className="max-w-[1100px] mx-auto">
-          <SectionHeader icon={<Award size={20} style={{ color: 'var(--blue)' }} />} label="Skills & Certifications" title="What I bring" />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            {skillGroups.map(cat => (
-              <div key={cat.title} className="rounded-xl p-5" style={{ background: 'var(--bg-alt)', border: '1px solid var(--border)' }}>
-                <span className="text-2xl">{cat.icon}</span>
-                <h3 className="mt-2 mb-3" style={{ fontSize: 15, fontWeight: 700 }}>{cat.title}</h3>
-                <div className="flex flex-col gap-1.5">{cat.items.map(s => <span key={s} style={{ fontSize: 13, color: 'var(--text-light)' }}>• {s}</span>)}</div>
+      {/* EXPERTISE */}
+      <section id="expertise" className="px-6 lg:px-10" style={{ paddingTop: 80, paddingBottom: 80, background: 'var(--surface-low)' }}>
+        <div className="max-w-[1140px] mx-auto">
+          <Label>Expertise</Label>
+          <SectionTitle>What I bring to the table</SectionTitle>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+            {[
+              { title: 'Strategy & Planning', items: ['Strategic Planning & Forecasting', 'GTM Strategy', 'Business Model & Industry Analysis', 'Primary Research Design'], metric: '98%', metricLabel: 'Proposal Accuracy' },
+              { title: 'Execution & Leadership', items: ['Cross-functional Leadership', 'Project Management', 'Design Thinking', 'Marketing Communication'], metric: '+40%', metricLabel: 'Win-Rate Impact' },
+              { title: 'Analytics & Tools', items: ['Power BI · Tableau · SQL', 'R Studio · Spreadsheets', 'KPIs & Metrics', 'Office Suite & Google Workspace'], metric: '10+', metricLabel: 'Custom Demos' },
+            ].map(cat => (
+              <div key={cat.title} className="rounded-lg p-6 warm-shadow" style={{ background: 'var(--card)' }}>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 style={{ fontFamily: 'Manrope', fontSize: 15, fontWeight: 700 }}>{cat.title}</h3>
+                  <div className="text-right">
+                    <span className="metric-chip text-[13px] font-bold px-2 py-0.5 rounded">{cat.metric}</span>
+                    <p style={{ fontSize: 9, color: 'var(--text-muted)', marginTop: 2 }}>{cat.metricLabel}</p>
+                  </div>
+                </div>
+                <div className="flex flex-col gap-2">
+                  {cat.items.map(s => <span key={s} style={{ fontSize: 13, color: 'var(--text-light)' }}>{s}</span>)}
+                </div>
               </div>
             ))}
           </div>
-          <div>
-            <h3 style={{ fontSize: 14, fontWeight: 700, marginBottom: 8 }}>Certifications</h3>
-            <div className="flex flex-wrap gap-2">{certs.map(c => <span key={c} className="text-[13px] font-medium px-3 py-1.5 rounded-lg" style={{ background: 'var(--blue-dim)', color: 'var(--blue)' }}>{c}</span>)}</div>
+
+          <div className="flex flex-wrap gap-2">
+            <span style={{ fontFamily: 'Manrope', fontSize: 12, fontWeight: 700, color: 'var(--text-muted)', marginRight: 8 }}>Certifications:</span>
+            {['Lean Practitioner', 'Content & Digital Marketing', 'Affiliate & Partnerships', 'Business Analysis'].map(c => (
+              <span key={c} className="text-[12px] font-medium px-3 py-1.5 rounded" style={{ background: 'var(--accent-dim)', color: 'var(--primary)' }}>{c}</span>
+            ))}
           </div>
         </div>
       </section>
 
       {/* VOLUNTEERING */}
-      <section className="px-6" style={{ paddingTop: 60, paddingBottom: 80, background: 'var(--bg-alt)' }}>
-        <div className="max-w-[1100px] mx-auto">
-          <SectionHeader icon={<Heart size={20} style={{ color: 'var(--blue)' }} />} label="Volunteering" title="Beyond work" />
+      <section className="px-6 lg:px-10" style={{ paddingTop: 60, paddingBottom: 80 }}>
+        <div className="max-w-[1140px] mx-auto">
+          <Label>Beyond Work</Label>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {[
-              { title: 'El-Amigo Initiative', role: 'Peer-Counsellor — Mental Health', period: 'Mar 2020 — Dec 2022', desc: 'Peer-counselled & facilitated interaction of 150+ students through 5+ group events, enhancing campus-community engagement.' },
-              { title: 'Child Rights and You NGO', role: 'Fundraising & CSR Research Intern', period: 'Apr 2021 — Jun 2021', desc: 'Led team of 5, mobilized ₹10K+ for COVID relief; prepared presentations and contributed to Resource Generation Team research.' },
+              { title: 'El-Amigo Initiative', role: 'Peer-Counsellor — Mental Health', period: 'Mar 2020 — Dec 2022', desc: 'Counselled & facilitated interaction of 150+ students through 5+ group events.' },
+              { title: 'Child Rights and You NGO', role: 'Fundraising & CSR Research', period: 'Apr — Jun 2021', desc: 'Led team of 5, mobilized ₹10K+ for COVID relief; contributed to Resource Generation research.' },
             ].map(v => (
-              <div key={v.title} className="rounded-xl p-5" style={{ background: '#fff', border: '1px solid var(--border)' }}>
-                <h3 style={{ fontSize: 15, fontWeight: 700 }}>{v.title}</h3>
-                <p style={{ fontSize: 13, color: 'var(--blue)', fontWeight: 600 }}>{v.role}</p>
-                <p style={{ fontSize: 12, color: 'var(--text-muted)', margin: '4px 0 8px' }}>{v.period}</p>
+              <div key={v.title} className="rounded-lg p-5" style={{ background: 'var(--surface-low)' }}>
+                <p style={{ fontFamily: 'Manrope', fontSize: 15, fontWeight: 700 }}>{v.title}</p>
+                <p style={{ fontSize: 13, fontWeight: 500, color: 'var(--primary)' }}>{v.role}</p>
+                <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: '4px 0 8px' }}>{v.period}</p>
                 <p style={{ fontSize: 13, color: 'var(--text-light)', lineHeight: 1.6 }}>{v.desc}</p>
               </div>
             ))}
@@ -211,39 +258,48 @@ export default function Page() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" style={{ background: 'var(--navy)', color: '#fff', paddingTop: 80, paddingBottom: 80 }}>
-        <div className="max-w-[700px] mx-auto px-6 text-center">
-          <h2 style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: 12 }}>Let&apos;s connect.</h2>
-          <p style={{ fontSize: 16, color: '#94A3B8', marginBottom: 32, lineHeight: 1.6 }}>Open to pre-sales, sales strategy, and GTM roles. Happy to chat.</p>
+      <section id="contact" className="px-6 lg:px-10" style={{ paddingTop: 80, paddingBottom: 80, background: 'var(--text)' }}>
+        <div className="max-w-[700px] mx-auto text-center">
+          <h2 style={{ fontFamily: 'Manrope', fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 800, letterSpacing: '-0.025em', color: '#fff', marginBottom: 12 }}>
+            Let&apos;s build something <span style={{ color: 'var(--accent)' }}>together.</span>
+          </h2>
+          <p style={{ fontSize: 16, color: '#8b7169', marginBottom: 32, lineHeight: 1.6 }}>
+            Open to pre-sales, sales strategy, GTM, and consulting roles.
+          </p>
+
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
-            <a href="mailto:shangaashok01@gmail.com" className="flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm font-semibold hover:brightness-110 transition-all" style={{ background: 'var(--blue)', color: '#fff' }}><Mail size={16} /> shangaashok01@gmail.com</a>
-            <a href="tel:+918008161900" className="flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm font-medium" style={{ border: '1px solid #334155', color: '#CBD5E1' }}><Phone size={16} /> +91 800 816 1900</a>
+            <a href="mailto:shangaashok01@gmail.com" className="btn-gradient text-white flex items-center gap-2 px-6 py-3.5 rounded-md text-sm font-semibold hover:brightness-110 transition-all">
+              <Mail size={16} /> shangaashok01@gmail.com
+            </a>
+            <a href="tel:+918008161900" className="flex items-center gap-2 px-6 py-3.5 rounded-md text-sm font-medium" style={{ border: '1px solid #57423b', color: '#dec0b6' }}>
+              <Phone size={16} /> +91 800 816 1900
+            </a>
           </div>
-          <div className="flex items-center justify-center gap-6" style={{ color: '#64748B' }}>
-            <a href="https://www.linkedin.com/in/shangamithira" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm hover:text-[var(--blue-light)] transition-colors"><ExternalLink size={14} /> LinkedIn</a>
+
+          <div className="flex items-center justify-center gap-6" style={{ color: '#8b7169' }}>
+            <a href="https://www.linkedin.com/in/shangamithira" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm hover:text-[var(--accent)] transition-colors">
+              <ExternalLink size={14} /> LinkedIn
+            </a>
             <span className="flex items-center gap-1.5 text-sm"><MapPin size={14} /> Bengaluru, India</span>
           </div>
         </div>
       </section>
 
-      <footer className="px-6 py-5" style={{ borderTop: '1px solid var(--border)' }}>
-        <div className="max-w-[1100px] mx-auto flex items-center justify-between">
-          <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>Shangamithira Rani Ashok</span>
-          <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>2026</span>
+      {/* FOOTER */}
+      <footer className="px-6 py-5" style={{ background: 'var(--surface)' }}>
+        <div className="max-w-[1140px] mx-auto flex items-center justify-between">
+          <span style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'Manrope', fontWeight: 600 }}>SHANGAMITHIRA RANI ASHOK</span>
+          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>2026</span>
         </div>
       </footer>
     </div>
   );
 }
 
-function SectionHeader({ icon, label, title }: { icon: React.ReactNode; label: string; title: string }) {
-  return (
-    <div className="flex items-center gap-3 mb-10">
-      <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'var(--blue-dim)' }}>{icon}</div>
-      <div>
-        <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--blue)' }}>{label}</p>
-        <h2 style={{ fontSize: 28, fontWeight: 700, letterSpacing: '-0.02em' }}>{title}</h2>
-      </div>
-    </div>
-  );
+function Label({ children }: { children: React.ReactNode }) {
+  return <p style={{ fontFamily: 'Manrope', fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--primary)', marginBottom: 8 }}>{children}</p>;
+}
+
+function SectionTitle({ children }: { children: React.ReactNode }) {
+  return <h2 style={{ fontFamily: 'Manrope', fontSize: 'clamp(24px, 3vw, 36px)', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text)', marginBottom: 40 }}>{children}</h2>;
 }

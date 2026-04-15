@@ -1,36 +1,59 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Work+Sans:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
-  --navy: #0F172A;
-  --navy-light: #1E293B;
-  --blue: #2563EB;
-  --blue-light: #3B82F6;
-  --blue-dim: rgba(37, 99, 235, 0.08);
-  --text: #0F172A;
-  --text-light: #475569;
-  --text-muted: #94A3B8;
-  --bg: #FFFFFF;
-  --bg-alt: #F8FAFC;
-  --border: #E2E8F0;
+  --primary: #a43c12;
+  --accent: #FF7F50;
+  --accent-dim: rgba(255, 127, 80, 0.1);
+  --teal: #006970;
+  --teal-dim: rgba(0, 105, 112, 0.08);
+  --surface: #faf9f8;
+  --surface-low: #f4f3f2;
+  --surface-high: #e9e8e7;
+  --card: #ffffff;
+  --text: #1a1c1c;
+  --text-light: #57423b;
+  --text-muted: #8b7169;
+  --outline: #dec0b6;
 }
 
 @theme inline {
-  --color-background: var(--bg);
+  --color-background: var(--surface);
   --color-foreground: var(--text);
 }
 
 html { scroll-behavior: smooth; }
 
 body {
-  background: var(--bg);
+  background: var(--surface);
   color: var(--text);
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: 'Work Sans', -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
-  letter-spacing: -0.011em;
+  line-height: 1.6;
 }
 
-::selection { background: var(--blue); color: white; }
+::selection { background: var(--accent); color: white; }
 
-.fade-up { animation: fadeUp 0.7s ease-out both; }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; }
+
+.fade-up { animation: fadeUp 0.8s ease-out both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.glass-nav {
+  background: rgba(250, 249, 248, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+
+.metric-chip {
+  background: var(--teal-dim);
+  color: var(--teal);
+}
+
+.warm-shadow {
+  box-shadow: 0 12px 40px rgba(139, 113, 105, 0.08);
+}
